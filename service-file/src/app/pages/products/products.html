@@ -1,0 +1,27 @@
+<div class="container">
+  <h1>Products Dashboard</h1>
+
+  <div class="filters">
+    <a routerLink="/products">All</a>
+    <a routerLink="/products" [queryParams]="{ search: 'phone' }">Search: phone</a>
+    <a routerLink="/products" [queryParams]="{ category: 'electronics' }">
+      Category: electronics
+    </a>
+    <a
+      routerLink="/products"
+      [queryParams]="{ search: 'phone', category: 'electronics' }"
+    >
+      Phone + Electronics
+    </a>
+  </div>
+
+  <div class="product-list">
+    <div class="product-card" *ngFor="let product of products$ | async">
+      <h2>{{ product.name }}</h2>
+      <p>Category: {{ product.category }}</p>
+      <p>Price: ${{ product.price }}</p>
+
+      <a [routerLink]="['/products', product.id]">View Details</a>
+    </div>
+  </div>
+</div>
